@@ -1,71 +1,73 @@
 # AgentLogistics
 
-AgentLogistics is an open-source AI skill repository for commercial logistics,
-warehousing, storage, inventory control, transportation, distribution, material
-handling, logistics systems, labor planning, and operational improvement.
+AgentLogistics is an open-source collection of AI skills for commercial
+logistics work. It covers warehousing, inventory, fulfillment, transportation,
+material handling, logistics systems, labor planning, continuous improvement,
+and selected source-sensitive specializations.
 
-It gives general-purpose AI agents structured logistics procedures, output
-contracts, evidence expectations, quantitative checks, and safety boundaries so
-they can support practical operational analysis without pretending to provide
-legal, engineering, regulatory, equipment, or certification signoff.
+The repository gives general-purpose AI agents bounded procedures, evidence
+requirements, calculation checks, output contracts, and explicit safety and
+approval boundaries. It provides decision support; it is not a substitute for
+qualified professional, legal, regulatory, engineering, or operational
+review.
+
+## Current Status
+
+| Item | State |
+| --- | --- |
+| Public release | `v0.1.0-public-preview` |
+| Roadmap coverage | AL-00 through AL-25 complete |
+| v1 audit verdict | `V1_PARTIALLY_READY` |
+| Local validation | Passing |
+| Stable v1 release | Not released |
+
+The public preview is suitable for inspection, skill evaluation, and early
+workflow use. It is not a v1 release. The remaining v1 gates are live model
+evaluation, recurring source-freshness review, broader calculation fixtures,
+and final release-setting decisions. See the [v1 release-candidate audit](docs/development/AL-25-v1-release-candidate-audit.md).
 
 ## Who It Is For
 
-AgentLogistics is intended for:
-
-- AI agent builders who need reusable logistics skills and skillsets.
+- AI agent builders who need reusable logistics skills and role compositions.
 - Warehouse, inventory, transportation, and distribution teams evaluating AI
   support workflows.
-- Operations analysts who need structured prompts for logistics investigations,
+- Operations analysts who need structured prompts for investigations,
   calculations, planning, and improvement work.
-- Contributors who want to add source-backed commercial logistics knowledge in
-  small, testable units.
+- Contributors who want to add source-backed logistics knowledge in small,
+  testable packages.
 
 ## What It Can Do
 
-The repository currently covers:
+The current public preview includes:
 
-- inbound receiving, ASN reconciliation, discrepancies, putaway, packing,
-  staging, shipping, and reverse logistics;
-- inventory classification, accuracy, turns, days on hand, reorder points,
-  safety stock, EOQ, cycle counts, physical inventory, discrepancies, aging,
-  stockouts, shrinkage, lot control, serialization, and expiration control;
-- storage requirements, pallet positions, cube utilization, reserve and forward
-  pick storage, slotting, capacity, congestion, zones, docks, and conceptual
-  layouts;
-- replenishment, picking strategies, pick paths, picking errors, cartonization,
-  trailer loading, and shipping errors;
-- material-handling selection, equipment requirements, equipment utilization,
-  conveyors, AGV/AMR applications, AS/RS applications, and material flow;
-- freight mode selection, shipment planning, carrier selection, rate
-  comparison, freight costs, load utilization, consolidation, multi-stop
-  shipments, carrier performance, freight audit, accessorials, detention,
-  demurrage, bills of lading, and transportation KPIs;
-- logistics systems and data flows across WMS, TMS, ERP, OMS, YMS, LMS, WCS,
-  WES, EDI, APIs, barcode flows, GS1 identifiers, unit identification, and data
-  quality;
-- KPIs, scorecards, throughput, bottlenecks, root cause analysis, Pareto
-  analysis, waste, scenario comparison, improvement plans, and result
-  measurement;
-- labor workload forecasts, staffing plans, workload balancing, labor
-  productivity, overtime analysis, shift handoffs, and daily warehouse plans;
-- source-bounded Canada, United States, food cold-chain, dangerous goods, and
-  international logistics specializations.
+- `143` validated core skill packages;
+- `14` validated professional skillsets;
+- `42` validated specialization packages;
+- `169` taxonomy candidates with duplicate-slug checks;
+- shared formulas, glossaries, schemas, and output templates;
+- deterministic scenarios, fixtures, routing expectations, and evaluation
+  reports;
+- Canada, United States, food cold-chain, dangerous-goods, and international
+  logistics source maps;
+- GitHub Actions validation and scheduled source-link auditing.
+
+Core coverage includes receiving, storage, putaway, replenishment, picking,
+packing, shipping, returns, inventory control, capacity, slotting, freight,
+systems and data, warehouse labor, KPIs, bottleneck analysis, root cause
+analysis, and improvement planning.
 
 ## Quick Start
 
-Clone the repository:
+Clone the repository and run the deterministic validation gate:
 
 ```powershell
 git clone https://github.com/jeremylongworth-source/AgentLogistics.git
 cd AgentLogistics
-```
-
-Run the local validation wrapper:
-
-```powershell
 .\scripts\validate-all.ps1
 ```
+
+Prerequisites are Git, PowerShell, and Python available as `python`. The local
+repository checks do not currently require a package installation.
 
 Expected result:
 
@@ -73,209 +75,206 @@ Expected result:
 All AgentLogistics validation checks passed.
 ```
 
-The validation scripts use Python and PowerShell. No package install is
-currently required for the repository checks.
-
-## GitHub Skill Install
-
-AgentLogistics passes `gh skill publish --dry-run` and can be previewed or
-installed through GitHub CLI agent skills. Because skills are grouped by domain,
-use namespaced skill names:
-
-```powershell
-gh skill preview jeremylongworth-source/AgentLogistics inventory-control/calculate-reorder-point
-gh skill install jeremylongworth-source/AgentLogistics inventory-control/calculate-reorder-point --agent github-copilot --scope project
-```
-
-AgentLogistics is pre-v1. Pin installs to a release tag or commit SHA when
-reproducibility matters.
-
-See [GitHub Copilot And `gh skill` Setup](docs/setup/github-copilot.md) for
-host-specific guidance.
-For the current public-preview boundary, see
-[v0.1.0 public preview release notes](docs/release-notes/v0.1.0-public-preview.md).
-
 ## How To Use The Skills
 
-AgentLogistics skills are written for AI agents that support progressive
-disclosure. Start with the relevant `SKILL.md`, then load referenced files only
-when the task requires more detail.
+Skills use progressive disclosure. Load the smallest package first, then load
+references only when the task requires them.
 
-Example skill package:
+1. Choose an atomic skill, skillset, or specialization.
+2. Read its `SKILL.md`.
+3. Load referenced files as needed.
+4. Gather required inputs and evidence.
+5. Follow the procedure and output contract.
+6. State assumptions, missing evidence, calculations, and review boundaries.
+
+Start with the reference calculation skill:
 
 ```text
 skills/inventory-control/calculate-reorder-point/
-|-- SKILL.md
-|-- agents/openai.yaml
-`-- references/
 ```
 
-Example use cases:
+It demonstrates the expected separation of procedure, references, agent
+metadata, calculations, validation, and tests. Other useful entry points
+include:
 
-- Use `calculate-reorder-point` when average demand, lead time, and safety
-  stock must be converted into a unit-checked reorder point.
-- Use `investigate-inventory-discrepancy` when receiving records, WMS balances,
-  physical counts, picks, and adjustments conflict.
-- Use `plan-picking-wave` when order profile, capacity, cutoff, equipment, and
-  labor constraints need a picking plan.
-- Use `audit-freight-charge` when an invoice, rate basis, accessorials, and
-  shipment evidence need a structured freight charge review.
-- Use `triage-dangerous-goods-incident-logistics` only as source-backed
-  logistics triage and escalation support, not as emergency, legal, regulatory,
-  or hazmat response authority.
+- `investigate-inventory-discrepancy` for conflicting receiving, system,
+  count, pick, and adjustment evidence;
+- `plan-picking-wave` for order-profile, cutoff, capacity, equipment, and labor
+  constraints;
+- `audit-freight-charge` for rate basis, accessorial, invoice, and shipment
+  evidence review;
+- `triage-dangerous-goods-incident-logistics` for source-bounded logistics
+  triage and escalation support.
 
-## Wiki
+## GitHub Skill Install
 
-The GitHub wiki provides a public orientation layer for setup, scope,
-repository structure, skill authoring, validation, skillsets, specializations,
-safety boundaries, roadmap status, and the v1 release-candidate audit:
+AgentLogistics can be previewed and installed through GitHub CLI agent skills.
+The public preview is namespaced by domain and should be pinned when
+reproducibility matters:
 
-```text
-https://github.com/jeremylongworth-source/AgentLogistics/wiki
+```powershell
+gh skill preview jeremylongworth-source/AgentLogistics inventory-control/calculate-reorder-point
+gh skill install jeremylongworth-source/AgentLogistics inventory-control/calculate-reorder-point --agent github-copilot --scope project --pin v0.1.0-public-preview
 ```
+
+See [GitHub Copilot and `gh skill` setup](docs/setup/github-copilot.md) for
+preview, install, pinning, verification, and maintainer publishing checks. See
+the [public preview release notes](docs/release-notes/v0.1.0-public-preview.md)
+for the release boundary.
+
+## Package Model
+
+AgentLogistics uses three layers:
+
+- **Skills** are atomic packages for one bounded logistics task.
+- **Skillsets** compose existing atomic skills into professional roles without
+  duplicating their procedures.
+- **Specializations** isolate jurisdiction-specific, industry-specific,
+  mode-specific, or otherwise source-sensitive material.
+
+Universal core skills must not depend on specializations. Regulated and
+safety-sensitive work must preserve jurisdiction, authority, source, date,
+applicability, assumptions, evidence gaps, and qualified-review boundaries.
 
 ## Repository Layout
 
 ```text
 AgentLogistics/
-|-- .github/
-|-- docs/
-|   |-- architecture/
-|   |-- development/
-|   |-- evaluation/
-|   `-- standards/
-|-- scripts/
-|-- shared/
-|-- skills/
-|-- skillsets/
-|-- specializations/
-|-- tests/
-|-- AGENTS.md
-|-- CHANGELOG.md
-|-- CODE_OF_CONDUCT.md
-|-- CONTRIBUTING.md
-|-- LICENSE
-|-- README.md
-|-- ROADMAP.md
-`-- SECURITY.md
+|-- .github/             GitHub workflows and contribution templates
+|-- docs/                Architecture, standards, setup, audits, and releases
+|-- scripts/             Local validation and source-link audit scripts
+|-- shared/              Formulas, glossaries, schemas, and templates
+|-- skills/              Atomic logistics skill packages
+|-- skillsets/           Professional role compositions
+|-- specializations/     Jurisdiction, industry, mode, and source-sensitive work
+|-- tests/               Scenarios, fixtures, routing, and evaluation reports
+|-- AGENTS.md            Repository instructions
+|-- ROADMAP.md           Development authority
+|-- CONTRIBUTING.md      Contribution rules and review expectations
+|-- SECURITY.md          Security and safety reporting guidance
+`-- README.md            Public entry point
 ```
 
-Core project references:
+Use the [GitHub Wiki](https://github.com/jeremylongworth-source/AgentLogistics/wiki)
+for guided orientation. The repository remains the source of truth for skills,
+standards, tests, validators, roadmap handoffs, and release artifacts.
 
-- `ROADMAP.md` is the development authority.
-- `docs/architecture/domain-contract.md` defines the project scope.
-- `docs/architecture/master-taxonomy-v1.md` defines the skill taxonomy.
-- `docs/standards/skill-authoring-standard.md` defines skill package
-  requirements.
-- `docs/standards/research-and-evidence-standard.md` defines source handling.
-- `docs/standards/calculation-standard.md` defines calculation requirements.
-- `docs/standards/testing-standard.md` and
-  `docs/standards/evaluation-standard.md` define validation expectations.
-- `tests/expected-routing.yaml` records scenario routing expectations.
+## Validation And Testing
+
+Run the full local gate before contributing:
+
+```powershell
+.\scripts\validate-all.ps1
+```
+
+The wrapper checks documentation, taxonomy, skill packages, skillsets,
+specializations, tests, shared foundations, and source metadata. The test
+model uses:
+
+- scenario routing in `tests/scenarios/` and `tests/expected-routing.yaml`;
+- deterministic calculation and workflow fixtures in `tests/fixtures/`;
+- evaluation reports in `tests/evaluations/`;
+- GitHub Actions validation on pushes, pull requests, and manual dispatch;
+- a scheduled and manual source-link audit for specialization source maps.
+
+See [Validation and testing](docs/standards/testing-standard.md), the
+[evaluation standard](docs/standards/evaluation-standard.md), and the
+[v1 hardening CI note](docs/development/v1-hardening-ci.md) for detailed
+contracts and current limitations.
 
 ## Skillsets
 
-Professional skillsets compose existing atomic skills instead of duplicating
-their procedures:
+Professional compositions currently include:
 
-- `skillsets/warehouse-operator/`
-- `skillsets/receiving-specialist/`
-- `skillsets/inventory-control-specialist/`
-- `skillsets/warehouse-supervisor/`
-- `skillsets/warehouse-manager/`
-- `skillsets/logistics-coordinator/`
-- `skillsets/transportation-coordinator/`
-- `skillsets/warehouse-planner/`
-- `skillsets/distribution-manager/`
-- `skillsets/logistics-systems-analyst/`
-- `skillsets/continuous-improvement-specialist/`
-- `skillsets/logistics-operations-manager/`
+- warehouse operator;
+- receiving specialist;
+- inventory control specialist;
+- warehouse supervisor and warehouse manager;
+- logistics coordinator and transportation coordinator;
+- warehouse planner and distribution manager;
+- logistics systems analyst;
+- continuous improvement specialist;
+- logistics operations manager;
+- fulfillment optimizer;
+- material handling analyst.
 
-See `skillsets/README.md` for the professional composition index.
+See [`skillsets/README.md`](skillsets/README.md) for the composition index and
+role boundaries.
+
+## Specializations
+
+Source-sensitive material is isolated under `specializations/`:
+
+- [Canada](specializations/canada/)
+- [United States](specializations/united-states/)
+- [Food and cold-chain logistics](specializations/food-cold-chain/)
+- [Dangerous goods](specializations/dangerous-goods/)
+- [International logistics](specializations/international-logistics/)
+
+These packages support research, planning, evidence handling, and escalation.
+They do not approve compliance, classify goods for release, clear customs,
+release food, certify equipment or operators, or replace the applicable
+authority or qualified reviewer.
 
 ## Limitations
 
-AgentLogistics is decision-support content. It does not operate live WMS, TMS,
-ERP, OMS, YMS, LMS, WCS, WES, freight, customs, carrier, government, or safety
-systems.
+AgentLogistics is decision-support content. Regulatory and safety-sensitive material is jurisdiction-specific unless a source clearly states otherwise.
 
-It does not approve:
+AgentLogistics does not operate live WMS, TMS, ERP, OMS, YMS, LMS, WCS, WES,
+freight, customs, carrier, government, or safety systems.
 
-- inventory adjustments, financial postings, carrier awards, rate acceptance,
-  freight claims, supplier claims, customer commitments, or payment decisions;
-- live system changes, production data edits, labor commitments, staffing
-  decisions, equipment purchases, facility changes, structural rack changes, or
-  building expansion;
-- food safety release, dangerous-goods classification approval, customs entry
-  approval, legal compliance, engineering approval, operator certification,
-  equipment certification, regulatory approval, or professional signoff.
+It does not approve inventory adjustments, financial postings, carrier awards,
+rate acceptance, claims, supplier or customer commitments, live system edits,
+labor commitments, staffing decisions, equipment purchases, facility changes,
+structural rack changes, or building expansion.
 
-Regulatory and safety-sensitive material is jurisdiction-specific unless a
-source clearly states otherwise. Contributors and users must verify current
-requirements with the applicable authority before acting.
+It must not present output as legal advice, engineering approval, equipment
+certification, operator certification, regulatory approval, customs entry
+approval, food safety release, dangerous-goods classification approval, or
+professional compliance signoff. Verify current requirements with the
+applicable authority before acting on regulated or safety-sensitive material.
 
 ## Development Status
 
-AgentLogistics is in pre-v1 development. The completed gates are:
+Roadmap waves AL-00 through AL-25 are complete. The AL-25 audit recorded
+`V1_PARTIALLY_READY`, so the project remains pre-v1. The next development wave
+is v1 hardening:
+
+Completion records:
 
 ```text
-AGENTLOGISTICS_AL_00_BASELINE_READY
-AGENTLOGISTICS_AL_01_DOMAIN_CONTRACT_READY
-AGENTLOGISTICS_AL_02_MASTER_TAXONOMY_READY
-AGENTLOGISTICS_AL_03_SKILL_STANDARD_READY
-AGENTLOGISTICS_AL_04_VALIDATION_FRAMEWORK_READY
-AGENTLOGISTICS_AL_05_SHARED_FOUNDATIONS_READY
-AGENTLOGISTICS_AL_06_WAREHOUSE_CORE_READY
-AGENTLOGISTICS_AL_07_INVENTORY_CONTROL_READY
-AGENTLOGISTICS_AL_08_WAREHOUSE_PLANNING_READY
-AGENTLOGISTICS_AL_09_FULFILLMENT_OPTIMIZATION_READY
-AGENTLOGISTICS_AL_10_MATERIAL_HANDLING_READY
-AGENTLOGISTICS_AL_11_TRANSPORTATION_CORE_READY
-AGENTLOGISTICS_AL_12_SYSTEMS_DATA_READY
-AGENTLOGISTICS_AL_13_CONTINUOUS_IMPROVEMENT_READY
-AGENTLOGISTICS_AL_14_LABOR_PLANNING_READY
-AGENTLOGISTICS_AL_15_REVERSE_LOGISTICS_READY
-AGENTLOGISTICS_AL_16_CANADA_COMPLIANCE_READY
-AGENTLOGISTICS_AL_17_US_COMPLIANCE_READY
-AGENTLOGISTICS_AL_18_PROFESSIONAL_SKILLSETS_READY
-AGENTLOGISTICS_AL_19_SPECIALIZATION_FRAMEWORK_READY
-AGENTLOGISTICS_AL_20_FOOD_COLD_CHAIN_READY
-AGENTLOGISTICS_AL_21_DANGEROUS_GOODS_READY
-AGENTLOGISTICS_AL_22_INTERNATIONAL_LOGISTICS_READY
-AGENTLOGISTICS_AL_23_INTEGRATION_VALIDATED
 AGENTLOGISTICS_AL_24_PUBLIC_READINESS_READY
 AGENTLOGISTICS_AL_25_V1_RC_AUDIT_COMPLETE
 ```
 
-Current v1 audit verdict: `V1_PARTIALLY_READY`.
+- score representative skills, skillsets, specializations, and integration
+  scenarios with live model evaluations;
+- review recurring source-link results and record freshness decisions;
+- expand independent numerical fixtures for calculation-heavy skills;
+- confirm CI and repository-setting requirements;
+- prepare v1 release notes and a tag only after the gates pass.
 
-No v1 release has been tagged. The next development focus is v1 hardening:
-live model evaluation, source freshness review, expanded calculation fixtures,
-v1 release notes, and v1 release tagging only after those gates pass. A
-`v0.1.0-public-preview` GitHub skill release is available for early use.
-GitHub Actions validation is configured and passing for repository checks and
-source-link auditing.
+The development authority is [`ROADMAP.md`](ROADMAP.md). The evidence for the
+current decision is the [AL-25 audit](docs/development/AL-25-v1-release-candidate-audit.md)
+and its [final handoff](docs/development/handoffs/AL-25-final-handoff.md).
 
 ## Contributing
 
-Read `CONTRIBUTING.md` before opening an issue or pull request. In short:
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening an issue or pull
+request. Contributions should keep skills atomic, use authoritative sources,
+separate universal and jurisdiction-specific material, show calculation math,
+preserve safety boundaries, and add scenarios, fixtures, evaluations, or
+validators when behavior changes.
 
-- keep new skills atomic;
-- map each skill to one primary domain family;
-- separate universal logistics practice from jurisdiction-specific content;
-- cite authoritative sources for regulatory, safety, standards, and calculation
-  claims;
-- add or update scenarios, fixtures, evaluations, and validators when behavior
-  changes;
-- run `.\scripts\validate-all.ps1` before submitting.
+Run `.\scripts\validate-all.ps1` before submitting.
 
 ## Security And Safety
 
-Report tooling vulnerabilities and safety-sensitive content concerns using
-`SECURITY.md`. Do not post secrets, credentials, customer data, shipment data,
+Use [`SECURITY.md`](SECURITY.md) for vulnerability and safety-sensitive content
+reporting. Do not publish secrets, credentials, customer data, shipment data,
 facility layouts, personnel records, or other sensitive operational details in
-public issues.
+public issues or pull requests.
 
 ## License
 
-AgentLogistics is licensed under the MIT License. See `LICENSE`.
+AgentLogistics is licensed under the [MIT License](LICENSE).
