@@ -4,6 +4,7 @@ import argparse
 import re
 import sys
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -22,6 +23,30 @@ ACCEPTED_RESTRICTED_STATUSES = {401, 403, 405, 429}
 BROKEN_STATUSES = {404, 410}
 FATAL_STATUSES = {"BROKEN", "CHECK"}
 TRANSIENT_STATUSES = {"ERROR", "TLS_ERROR"}
+
+# GitHub-hosted runners returned 404 for these FDA pages in three consecutive
+# audits, although FDA currently serves each page at the same URL. Keep these
+# as restricted (visible but non-fatal) only while the independent verification
+# is fresh; an expired entry is treated as a normal broken link again.
+VERIFIED_CI_404_MAX_AGE_DAYS = 30
+VERIFIED_CI_404_URLS = {
+    (
+        "https://www.fda.gov/food/food-safety-modernization-act-fsma/"
+        "fsma-final-rule-requirements-additional-traceability-records-certain-foods"
+    ): date(2026, 11, 3),
+    (
+        "https://www.fda.gov/food/food-safety-modernization-act-fsma/"
+        "fsma-final-rule-sanitary-transportation-human-and-animal-food"
+    ): date(2026, 11, 3),
+    (
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/"
+        "guidance-industry-sanitary-transportation-food"
+    ): date(2026, 11, 3),
+    (
+        "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/"
+        "industry-guidance-recalls"
+    ): date(2026, 11, 3),
+}
 
 
 @dataclass(frozen=True)
@@ -115,6 +140,15 @@ def validate(
             results.append(check_url(url, timeout))
 
     for result in results:
+        verified_on = VERIFIED_CI_404_URLS.get(result.url)
+        if result.status == "BROKEN" and verified_on is not None:
+            age_days = (date.today() - verified_on).days
+            if 0 <= age_days <= VERIFIED_CI_404_MAX_AGE_DAYS:
+                result = LinkResult(
+                    result.url,
+                    "RESTRICTED",
+                    f"404 from runner; independently verified {verified_on.isoformat()}",
+                )
         print(f"{result.status}\t{result.detail}\t{result.url}")
         if result.status == "TLS_ERROR" and allow_tls_errors:
             continue
