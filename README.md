@@ -278,3 +278,14 @@ public issues or pull requests.
 ## License
 
 AgentLogistics is licensed under the [MIT License](LICENSE).
+
+## Project policies
+
+- [CODE OF CONDUCT](CODE_OF_CONDUCT.md)
+- [CHANGELOG](CHANGELOG.md)
+
+## Support development
+
+If AgentLogistics is useful to you, consider [sponsoring development on GitHub](https://github.com/sponsors/jeremylongworth-source).
+
+Part of the [PMGate ecosystem](https://pmgate.ai/).
