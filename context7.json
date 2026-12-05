@@ -1,0 +1,23 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "PMGate AgentLogistics",
+  "description": "Open-source logistics decision-support skills for warehouse, inventory, fulfillment, transportation, and distribution workflows.",
+  "folders": ["docs/setup", "docs/release-notes"],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "changelog.md",
+    "CHANGELOG.mdx",
+    "changelog.mdx",
+    "LICENSE.md",
+    "license.md",
+    "CODE_OF_CONDUCT.md",
+    "code_of_conduct.md",
+    "NEWS.md",
+    "publishing-checklist.md"
+  ],
+  "rules": [
+    "Use v0.1.0-public-preview for pinned public install examples and distinguish that preview from unreleased stable v1.",
+    "Treat these skills as decision support only. Preserve source, jurisdiction, units and missing evidence; do not imply regulatory approval, safety signoff or permission to change live systems.",
+    "Retrieving the documented workflow does not install the skill. Use the supported, scoped host install guide separately."
+  ]
+}
